@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import Lenis from 'lenis';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -8,6 +9,7 @@ import FloatingWhatsApp from './components/FloatingWhatsApp';
 import BackToTop from './components/BackToTop';
 import GetQuoteModal from './components/GetQuoteModal';
 import MobileBottomBar from './components/MobileBottomBar';
+import PageLoader from './components/PageLoader';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -71,6 +73,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-electric-darker text-white relative pb-16 lg:pb-0">
+      <PageLoader themeMode={themeMode} />
       <CustomCursor themeMode={themeMode} />
       <ElectricBackground themeMode={themeMode} />
       <Navbar
@@ -80,7 +83,19 @@ export default function App() {
         toggleThemeMode={toggleThemeMode}
         openQuoteModal={() => setQuoteModalOpen(true)}
       />
-      <main>{renderPage()}</main>
+      <main>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activePage}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.24 }}
+          >
+            {renderPage()}
+          </motion.div>
+        </AnimatePresence>
+      </main>
       <Footer setActivePage={setActivePage} themeMode={themeMode} />
       <FloatingWhatsApp themeMode={themeMode} />
       <BackToTop themeMode={themeMode} />
