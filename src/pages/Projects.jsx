@@ -7,10 +7,12 @@ export default function Projects({ themeMode, openQuoteModal }) {
   const accentBg = themeMode === 'blue' ? 'bg-electric-blue' : 'bg-electric-orange';
 
   const items = [
-    { id: 1, title: 'Circular Road Shophouse M&E', category: 'commercial', img: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=800', specs: '3-Phase Rewiring • Copper Piping' },
-    { id: 2, title: 'Bukit Timah Smart Residence', category: 'residential', img: 'https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=800', specs: 'DB Box Upgrade • Hot Water Loop' },
-    { id: 3, title: 'Jurong Industrial Plant', category: 'industrial', img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=800', specs: 'Switchgear • Booster Pump Station' },
-    { id: 4, title: 'Orchard Retail & F&B Hub', category: 'commercial', img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800', specs: 'Sub-Panels • Grease-Trap Drainage' },
+    { id: 1, title: '3-Phase DB & RCCB Upgrade', category: 'commercial', img: '/images/services/WhatsApp Image 2026-12-29 at 5.32.56 PM.jpeg', specs: '3-Phase MCCB • RCCB Protection' },
+    { id: 2, title: 'Stainless Sanitary & Piping Fit-Out', category: 'residential', img: '/images/services/WhatsApp Image 2026-12-29 at 5.31.52 PM (1).jpeg', specs: 'Stainless Piping • Sanitary Fit-Out' },
+    { id: 3, title: 'Roof Deck Waterproofing & Drainage', category: 'industrial', img: '/images/services/WhatsApp Image 2026-12-29 at 5.31.53 PM (1).jpeg', specs: 'Waterproofing • Storm Drainage' },
+    { id: 4, title: 'Industrial Switchgear & Relay Sync', category: 'industrial', img: '/images/services/WhatsApp Image 2026-12-29 at 5.32.52 PM.jpeg', specs: 'Kyoritsu Tested • Earth Leakage Relay' },
+    { id: 5, title: 'Storage Water Heater Installation', category: 'residential', img: '/images/services/WhatsApp Image 2026-12-29 at 5.31.45 PM.jpeg', specs: 'Rheem 40L • Singapore Standards' },
+    { id: 6, title: 'Concealed Copper & Press-Fit Piping', category: 'commercial', img: '/images/services/WhatsApp Image 2026-12-29 at 5.30.51 PM.jpeg', specs: 'Brass Gate Valves • Press-Fit' },
   ];
 
   const visible = filter === 'all' ? items : items.filter((i) => i.category === filter);

@@ -10,9 +10,9 @@ export default function Services({ themeMode, openQuoteModal }) {
   const recommendedPanel = totalAmps <= 150 ? '200A Smart Panel' : '400A Heavy-Duty Service';
 
   const catalog = [
-    { title: 'Electrical Wiring & DB Box', price: 'From S$350', items: ['DB Box & Circuit Breaker Upgrades', 'Full Home & Office Rewiring', 'Lighting, Power Points & Fault Finding'] },
-    { title: 'Plumbing, Piping & Sanitary', price: 'From S$180', items: ['Concealed & Exposed Pipe Repair', 'Choke Clearing & Hydro-Jetting', 'Water Heater, Tap & WC Installation'] },
-    { title: 'Commercial & Industrial M&E', price: 'Custom Quote', items: ['Three-Phase Power & Switchgear', 'Booster Pumps & Water Tank Piping', 'Preventive Thermal & Pressure Audits'] },
+    { title: 'Electrical Wiring & DB Box', price: 'From S$350', img: '/images/services/WhatsApp Image 2026-12-29 at 5.32.56 PM.jpeg', items: ['DB Box & Circuit Breaker Upgrades', 'Full Home & Office Rewiring', 'Lighting, Power Points & Fault Finding'] },
+    { title: 'Plumbing, Piping & Sanitary', price: 'From S$180', img: '/images/services/WhatsApp Image 2026-12-29 at 5.31.52 PM (1).jpeg', items: ['Concealed & Exposed Pipe Repair', 'Choke Clearing & Hydro-Jetting', 'Water Heater, Tap & WC Installation'] },
+    { title: 'Commercial & Industrial M&E', price: 'Custom Quote', img: '/images/services/WhatsApp Image 2026-12-29 at 5.32.52 PM.jpeg', items: ['Three-Phase Power & Switchgear', 'Booster Pumps & Water Tank Piping', 'Preventive Thermal & Pressure Audits'] },
   ];
 
   return (
@@ -22,25 +22,37 @@ export default function Services({ themeMode, openQuoteModal }) {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
         {catalog.map((tier, idx) => (
-          <div key={idx} className="p-6 rounded-2xl glass-panel border border-white/10 flex flex-col justify-between">
+          <div key={idx} className="rounded-2xl overflow-hidden glass-panel border border-white/10 flex flex-col justify-between group">
             <div>
-              <Zap className={`w-6 h-6 mb-4 ${accentText}`} />
-              <h3 className="text-xl font-black uppercase text-white">{tier.title}</h3>
-              <p className={`text-sm font-bold mt-1 mb-5 ${accentText}`}>{tier.price}</p>
-              <ul className="space-y-2.5 text-sm text-gray-300 mb-6">
-                {tier.items.map((item, i) => (
-                  <li key={i} className="flex items-center gap-2">
-                    <CheckCircle2 className={`w-4 h-4 ${accentText}`} /> {item}
-                  </li>
-                ))}
-              </ul>
+              <div className="relative h-44 overflow-hidden bg-electric-grey">
+                <img
+                  src={tier.img}
+                  alt={tier.title}
+                  className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-electric-dark/90 via-transparent to-transparent" />
+                <Zap className={`w-6 h-6 absolute bottom-3 left-5 ${accentText}`} />
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl font-black uppercase text-white">{tier.title}</h3>
+                <p className={`text-sm font-bold mt-1 mb-5 ${accentText}`}>{tier.price}</p>
+                <ul className="space-y-2.5 text-sm text-gray-300 mb-6">
+                  {tier.items.map((item, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <CheckCircle2 className={`w-4 h-4 shrink-0 ${accentText}`} /> {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-            <button
-              onClick={openQuoteModal}
-              className={`w-full py-3 rounded-md text-xs font-extrabold uppercase text-black ${accentBg}`}
-            >
-              Book Consultation
-            </button>
+            <div className="px-6 pb-6">
+              <button
+                onClick={openQuoteModal}
+                className={`w-full py-3 rounded-md text-xs font-extrabold uppercase text-black ${accentBg}`}
+              >
+                Book Consultation
+              </button>
+            </div>
           </div>
         ))}
       </div>

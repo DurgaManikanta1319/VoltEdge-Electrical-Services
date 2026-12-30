@@ -12,7 +12,7 @@ export default function FloatingWhatsApp({ themeMode }) {
   const ringColor = themeMode === 'blue' ? 'shadow-neon-blue' : 'shadow-neon-orange';
 
   return (
-    <div className="fixed bottom-20 lg:bottom-6 left-4 lg:left-6 z-40 flex items-center gap-3">
+    <div className="hidden lg:flex fixed bottom-6 left-6 z-40 items-center gap-3">
       <a
         href="https://wa.me/6581202153?text=Hello%20Venkat%2C%20I%20would%20like%20to%20inquire%20about%20Plumbing%20%26%20Electrical%20services."
         target="_blank"

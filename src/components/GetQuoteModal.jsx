@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle2, Zap, Mail, MessageSquare } from 'lucide-react';
+import { X, CheckCircle2, Zap, MessageSquare } from 'lucide-react';
 
 export default function GetQuoteModal({ isOpen, onClose, themeMode }) {
   const [submitted, setSubmitted] = useState(false);
@@ -17,18 +17,21 @@ export default function GetQuoteModal({ isOpen, onClose, themeMode }) {
   const accentBg = themeMode === 'blue' ? 'bg-electric-blue' : 'bg-electric-orange';
 
   const buildMessage = () =>
-    `Name/Company: ${form.name}\nEmail: ${form.email}\nService: ${form.service}\nPreferred Date: ${form.visitDate || 'Flexible'}\nTime Slot: ${form.timeSlot}\nDetails: ${form.details}`;
+    [
+      '*NEW QUOTE REQUEST*',
+      '*Absolute Solution Engineering Pte. Ltd.*',
+      '--------------------------------',
+      `*Name / Company:* ${form.name}`,
+      `*Email:* ${form.email}`,
+      `*Service:* ${form.service}`,
+      `*Preferred Date:* ${form.visitDate || 'Flexible'}`,
+      `*Time Slot:* ${form.timeSlot}`,
+      `*Details:* ${form.details}`,
+    ].join('\n');
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Quote Request: ${form.service} - ${form.name}`);
-    const body = encodeURIComponent(buildMessage());
-    window.location.href = `mailto:abssolution.vsj@gmail.com?subject=${subject}&body=${body}`;
-    setSubmitted(true);
-  };
-
-  const handleWhatsApp = () => {
-    const text = encodeURIComponent(`Hello Venkat, I would like a quote:\n${buildMessage()}`);
+    const text = encodeURIComponent(buildMessage());
     window.open(`https://wa.me/6581202153?text=${text}`, '_blank', 'noreferrer');
     setSubmitted(true);
   };
@@ -66,7 +69,7 @@ export default function GetQuoteModal({ isOpen, onClose, themeMode }) {
                 <CheckCircle2 className={`w-14 h-14 mx-auto ${accentText}`} />
                 <h3 className="text-2xl font-extrabold uppercase text-white">Quote Request Logged</h3>
                 <p className="text-sm text-gray-400">
-                  Venkat (Operation Manager) or an Absolute Solution engineer will contact you within 2 business hours.
+                  Your quote request has been formatted for WhatsApp (+65 8120 2153). Venkat will reply shortly.
                 </p>
                 <button
                   onClick={resetAndClose}
@@ -148,21 +151,12 @@ export default function GetQuoteModal({ isOpen, onClose, themeMode }) {
                     placeholder="Describe your plumbing or electrical requirements, location, or timeline..."
                     className="w-full bg-electric-grey border border-white/10 rounded-md px-4 py-2.5 text-sm text-white outline-none resize-none"
                   />
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <button
-                      type="submit"
-                      className={`w-full py-3 rounded-md text-xs font-extrabold uppercase tracking-wider text-black flex items-center justify-center gap-2 ${accentBg}`}
-                    >
-                      <Mail className="w-4 h-4" /> Send via Email
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleWhatsApp}
-                      className="w-full py-3 rounded-md text-xs font-extrabold uppercase tracking-wider text-black bg-emerald-500 hover:bg-emerald-400 flex items-center justify-center gap-2 transition"
-                    >
-                      <MessageSquare className="w-4 h-4" /> WhatsApp Venkat
-                    </button>
-                  </div>
+                  <button
+                    type="submit"
+                    className="w-full py-3 rounded-md text-xs font-extrabold uppercase tracking-wider text-black bg-emerald-500 hover:bg-emerald-400 flex items-center justify-center gap-2 transition"
+                  >
+                    <MessageSquare className="w-4 h-4" /> Send Quote via WhatsApp
+                  </button>
                 </form>
               </>
             )}

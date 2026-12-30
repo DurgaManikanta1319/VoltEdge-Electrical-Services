@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { Shield, Award, ChevronDown, ChevronUp, Phone, Mail, MessageSquare } from 'lucide-react';
 
-const MANAGER_PHOTO = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600';
-
 export default function About({ themeMode }) {
   const [openFaq, setOpenFaq] = useState(0);
   const accentText = themeMode === 'blue' ? 'text-electric-blue' : 'text-electric-orange';
@@ -20,19 +18,14 @@ export default function About({ themeMode }) {
           <span className={`text-xs font-extrabold uppercase tracking-[0.3em] ${accentText}`}>Company Profile • Reg. No: 202349696G</span>
           <h1 className="text-4xl sm:text-6xl font-black uppercase text-white mt-2">Engineering Reliability</h1>
           <p className="text-gray-400 max-w-2xl mt-4 leading-relaxed">
-            Absolute Solution Engineering Pte. Ltd., managed by Operation Manager Venkat at 68 Circular Road #02-01, Singapore 049422, delivers integrated plumbing and electrical engineering with uncompromising safety standards.
+            Absolute Solution Engineering Pte. Ltd., managed by Operation Manager Venkat at 2 Kallang Ave #08-16, Singapore 339407, delivers integrated plumbing and electrical engineering with uncompromising safety standards.
           </p>
         </div>
-        <div className="p-5 rounded-2xl glass-panel border border-white/10 flex items-center gap-4">
-          <img
-            src={MANAGER_PHOTO}
-            alt="Venkat - Operation Manager"
-            className="w-20 h-20 rounded-xl object-cover border border-white/15 shrink-0"
-          />
+        <div className="p-5 rounded-2xl glass-panel border border-white/15">
           <div>
             <span className={`text-[10px] font-extrabold uppercase tracking-widest ${accentText}`}>Operation Manager</span>
             <h3 className="text-lg font-black uppercase text-white">Venkat</h3>
-            <div className="flex flex-wrap gap-2 mt-2 text-xs">
+            <div className="flex flex-wrap gap-3 mt-2 text-xs">
               <a href="tel:+6581202153" className="text-gray-300 hover:text-white flex items-center gap-1">
                 <Phone className="w-3 h-3" /> +65 8120 2153
               </a>

@@ -98,24 +98,33 @@ export default function MobileBottomBar({
                 })}
               </div>
 
-              <div className="pt-3 border-t border-white/10 grid grid-cols-3 gap-2">
+              <div className="pt-3 border-t border-white/10 grid grid-cols-4 gap-2">
+                <button
+                  onClick={() => {
+                    setSheetOpen(false);
+                    openQuoteModal();
+                  }}
+                  className={`py-2 rounded-lg text-black text-[10px] font-extrabold uppercase flex items-center justify-center gap-1 ${accentBg}`}
+                >
+                  <Zap className="w-3.5 h-3.5" /> Quote
+                </button>
                 <a
                   href="https://wa.me/6581202153?text=Hello%20Venkat%2C%20I%20would%20like%20to%20inquire%20about%20Plumbing%20%26%20Electrical%20services."
                   target="_blank"
                   rel="noreferrer"
-                  className="py-2 rounded-lg bg-emerald-500 text-black text-[11px] font-extrabold uppercase flex items-center justify-center gap-1"
+                  className="py-2 rounded-lg bg-emerald-500 text-black text-[10px] font-extrabold uppercase flex items-center justify-center gap-1"
                 >
-                  <MessageSquare className="w-3.5 h-3.5" /> WhatsApp
+                  <MessageSquare className="w-3.5 h-3.5" /> Chat
                 </a>
                 <a
                   href="mailto:abssolution.vsj@gmail.com"
-                  className="py-2 rounded-lg bg-white/10 border border-white/15 text-white text-[11px] font-extrabold uppercase flex items-center justify-center gap-1"
+                  className="py-2 rounded-lg bg-white/10 border border-white/15 text-white text-[10px] font-extrabold uppercase flex items-center justify-center gap-1"
                 >
                   <Mail className="w-3.5 h-3.5" /> Email
                 </a>
                 <button
                   onClick={toggleThemeMode}
-                  className={`py-2 rounded-lg bg-white/10 border border-white/15 text-[11px] font-extrabold uppercase flex items-center justify-center gap-1 ${accentText}`}
+                  className={`py-2 rounded-lg bg-white/10 border border-white/15 text-[10px] font-extrabold uppercase flex items-center justify-center gap-1 ${accentText}`}
                 >
                   <Layers className="w-3.5 h-3.5" /> Glow
                 </button>
@@ -124,19 +133,6 @@ export default function MobileBottomBar({
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Small Floating Side Quote Icon for Mobile View */}
-      <button
-        onClick={() => {
-          setSheetOpen(false);
-          openQuoteModal();
-        }}
-        aria-label="Get Quote"
-        title="Get Quote"
-        className={`lg:hidden fixed bottom-36 left-4 z-40 w-11 h-11 rounded-full text-black flex items-center justify-center hover:scale-110 transition-transform ${accentBg} ${accentGlow}`}
-      >
-        <Zap className="w-5 h-5" />
-      </button>
 
       {/* Fixed Mobile Bottom Bar */}
       <nav

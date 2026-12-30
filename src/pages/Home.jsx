@@ -2,10 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Zap, Shield, PhoneCall, Award, Users, HardHat, CheckCircle2, ChevronRight,
-  Star, Quote, PenTool, Sparkles, AlertTriangle, Hammer, Wrench, Eye, MapPin, X, Droplets, Mail, MessageSquare
+  Star, Quote, PenTool, Sparkles, AlertTriangle, Hammer, Wrench, Eye, MapPin, X, Droplets, MessageSquare
 } from 'lucide-react';
-
-const MANAGER_PHOTO = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600';
 
 export default function Home({ setActivePage, themeMode, openQuoteModal }) {
   const [activeFilter, setActiveFilter] = useState('all');
@@ -50,7 +48,7 @@ export default function Home({ setActivePage, themeMode, openQuoteModal }) {
   const testimonials = [
     {
       name: 'Wei Ming Tan',
-      role: 'Facility Manager, Circular Road Hub',
+      role: 'Facility Manager, Kallang Commercial Hub',
       text: 'Absolute Solution Engineering completed our commercial rewiring and main water riser replacement ahead of schedule with zero disruption to tenants.',
       rating: 5,
       avatar: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=150',
@@ -85,21 +83,21 @@ export default function Home({ setActivePage, themeMode, openQuoteModal }) {
   const pulseBorderClass = themeMode === 'blue' ? 'pulse-border-blue' : 'pulse-border-orange-class';
 
   const servicesList = [
-    { id: 'elec-res', title: 'Electrical Wiring & DB Box', icon: <Zap className="w-6 h-6" />, desc: 'Distribution board upgrades, full rewiring, architectural lighting, and safe residential & commercial power.' },
-    { id: 'elec-ind', title: 'Industrial Electrical', icon: <HardHat className="w-6 h-6" />, desc: 'Three-phase power distribution, switchgear servicing, load balancing, and Singapore EMA compliance.' },
-    { id: 'plumb-pipe', title: 'Plumbing & Pipe Installation', icon: <Droplets className="w-6 h-6" />, desc: 'Copper, PEX, and uPVC water supply piping, concealed leak detection, and sanitary fittings.' },
-    { id: 'plumb-drain', title: 'Drainage & Choke Clearing', icon: <Wrench className="w-6 h-6" />, desc: 'High-pressure hydro-jetting, floor trap & main sewer line clearing, and CCTV pipe inspection.' },
-    { id: 'plumb-pump', title: 'Water Heaters & Pumps', icon: <Hammer className="w-6 h-6" />, desc: 'Storage & instant water heater installation, booster pump repair, and pressure valve calibration.' },
-    { id: 'smart', title: 'Smart Controls & CCTV', icon: <Shield className="w-6 h-6" />, desc: 'HD security cameras, smart switches, automated lighting scenes, and structured PoE cabling.' },
-    { id: 'maint', title: 'Preventive M&E Audits', icon: <Sparkles className="w-6 h-6" />, desc: 'Thermal imaging electrical scans, pipe pressure testing, and scheduled facility maintenance.' },
-    { id: 'emerg', title: '24/7 Emergency Repair', icon: <AlertTriangle className="w-6 h-6" />, desc: 'Rapid troubleshooting for power trips, short circuits, burst pipes, and urgent water leaks.' },
+    { id: 'elec-res', title: 'Electrical Wiring & DB Box', icon: <Zap className="w-5 h-5" />, img: '/images/services/WhatsApp Image 2026-12-29 at 5.32.56 PM.jpeg', desc: 'Distribution board upgrades, full rewiring, architectural lighting, and safe residential & commercial power.' },
+    { id: 'elec-ind', title: 'Industrial Electrical', icon: <HardHat className="w-5 h-5" />, img: '/images/services/WhatsApp Image 2026-12-29 at 5.32.55 PM (1).jpeg', desc: 'Three-phase power distribution, switchgear servicing, earth leakage relays, and Singapore EMA compliance.' },
+    { id: 'plumb-pipe', title: 'Plumbing & Pipe Installation', icon: <Droplets className="w-5 h-5" />, img: '/images/services/WhatsApp Image 2026-12-29 at 5.31.52 PM (1).jpeg', desc: 'Stainless, copper & uPVC water supply piping, concealed leak detection, and sanitary fittings.' },
+    { id: 'plumb-drain', title: 'Drainage & Waterproofing', icon: <Wrench className="w-5 h-5" />, img: '/images/services/WhatsApp Image 2026-12-29 at 5.31.53 PM (1).jpeg', desc: 'High-pressure hydro-jetting, floor trap & sewer line clearing, and roof/trench waterproofing.' },
+    { id: 'plumb-pump', title: 'Water Heaters & Valves', icon: <Hammer className="w-5 h-5" />, img: '/images/services/WhatsApp Image 2026-12-29 at 5.31.45 PM.jpeg', desc: 'Storage & instant water heater installation, brass gate valves, booster pumps, and pressure calibration.' },
+    { id: 'smart', title: 'Concealed Piping & Press-Fit', icon: <Shield className="w-5 h-5" />, img: '/images/services/WhatsApp Image 2026-12-29 at 5.30.51 PM.jpeg', desc: 'Precision stainless and copper press-fit piping, risers, and commercial manifold assemblies.' },
+    { id: 'maint', title: 'Preventive M&E Testing', icon: <Sparkles className="w-5 h-5" />, img: '/images/services/WhatsApp Image 2026-12-29 at 5.32.52 PM.jpeg', desc: 'Insulation resistance testing, circuit mapping, pressure checks, and scheduled facility maintenance.' },
+    { id: 'emerg', title: '24/7 Fault Finding', icon: <AlertTriangle className="w-5 h-5" />, img: '/images/services/WhatsApp Image 2026-12-29 at 5.32.54 PM.jpeg', desc: 'Rapid troubleshooting for incoming cable shorts, power trips, burst pipes, and urgent water leaks.' },
   ];
 
   const projectsList = [
-    { id: 1, title: 'Circular Road Shophouse M&E', category: 'commercial', img: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=800', client: 'Circular Holdings', year: '2025', desc: 'Complete 3-phase electrical rewiring, DB box modernization, and concealed copper plumbing upgrade across 4 storeys.' },
-    { id: 2, title: 'Bukit Timah Smart Residence', category: 'residential', img: 'https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=800', client: 'Private Estate', year: '2025', desc: 'Full smart lighting & electrical distribution paired with pressurized hot-water circulation and sanitary piping.' },
-    { id: 3, title: 'Jurong Industrial Plant', category: 'industrial', img: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=800', client: 'Apex Manufacturing', year: '2024', desc: 'Installed high-capacity switchgear, industrial booster pump stations, and automated leak-shutoff manifolds.' },
-    { id: 4, title: 'Orchard Retail & F&B Hub', category: 'commercial', img: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=800', client: 'Orchard Central F&B', year: '2025', desc: 'Heavy-duty kitchen grease-trap drainage, high-load electrical sub-panels, and 24/7 telemetry monitoring.' },
+    { id: 1, title: '3-Phase DB & RCCB Upgrade', category: 'commercial', img: '/images/services/WhatsApp Image 2026-12-29 at 5.32.56 PM.jpeg', client: 'Singapore Commercial Hub', year: '2025', desc: 'Complete 3-phase MCCB and RCCB distribution board upgrade with labeled circuit termination and insulation testing.' },
+    { id: 2, title: 'Stainless Sanitary & Piping Fit-Out', category: 'residential', img: '/images/services/WhatsApp Image 2026-12-29 at 5.31.52 PM (1).jpeg', client: 'Residential Estate', year: '2025', desc: 'Full stainless steel water supply piping, shower mixer installation, and sanitary basin fit-out with zero leaks.' },
+    { id: '3', title: 'Roof Deck Waterproofing & Drainage', category: 'industrial', img: '/images/services/WhatsApp Image 2026-12-29 at 5.31.53 PM (1).jpeg', client: 'Condominium & Commercial', year: '2025', desc: 'Multi-coat elastomeric waterproofing membrane and storm drainage restoration for long-term leak prevention.' },
+    { id: 4, title: 'Industrial Switchgear & Relay Sync', category: 'industrial', img: '/images/services/WhatsApp Image 2026-12-29 at 5.32.52 PM.jpeg', client: 'Industrial Facility', year: '2025', desc: 'Control panel testing, earth leakage relay calibration, and full phase-load certification using Kyoritsu testers.' },
   ];
 
   const processSteps = [
@@ -152,7 +150,7 @@ export default function Home({ setActivePage, themeMode, openQuoteModal }) {
             className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full border text-xs font-extrabold uppercase tracking-widest bg-electric-grey/60 mb-6 ${accentBorder}`}
           >
             <span className={`w-2 h-2 rounded-full animate-ping ${accentBg}`} />
-            <span className={accentText}>Singapore Operations // 68 Circular Road</span>
+            <span className={accentText}>Singapore Operations // 2 Kallang Ave</span>
           </motion.div>
 
           <motion.h1
@@ -228,19 +226,32 @@ export default function Home({ setActivePage, themeMode, openQuoteModal }) {
               <motion.div
                 key={srv.id}
                 whileHover={{ y: -6 }}
-                className={`p-6 rounded-xl glass-panel border border-white/10 hover:border-white/30 transition group ${pulseBorderClass}`}
+                className={`rounded-xl overflow-hidden glass-panel border border-white/10 hover:border-white/30 transition group flex flex-col ${pulseBorderClass}`}
               >
-                <div className={`w-12 h-12 rounded-lg bg-white/5 flex items-center justify-center mb-5 ${accentText}`}>
-                  {srv.icon}
+                <div className="relative h-40 overflow-hidden bg-electric-grey">
+                  <img
+                    src={srv.img}
+                    alt={srv.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-electric-dark/90 via-transparent to-transparent" />
+                  <div className={`absolute bottom-3 left-4 w-9 h-9 rounded-lg bg-electric-darker/90 border border-white/15 flex items-center justify-center ${accentText}`}>
+                    {srv.icon}
+                  </div>
                 </div>
-                <h4 className="text-lg font-extrabold uppercase text-white mb-2">{srv.title}</h4>
-                <p className="text-sm text-gray-400 leading-relaxed mb-4">{srv.desc}</p>
-                <button
-                  onClick={() => setActivePage('services')}
-                  className={`text-xs font-bold uppercase tracking-wider flex items-center gap-1 ${accentText}`}
-                >
-                  Explore <ChevronRight className="w-3.5 h-3.5" />
-                </button>
+                <div className="p-5 flex-1 flex flex-col justify-between">
+                  <div>
+                    <h4 className="text-base font-extrabold uppercase text-white mb-2">{srv.title}</h4>
+                    <p className="text-xs text-gray-400 leading-relaxed mb-4">{srv.desc}</p>
+                  </div>
+                  <button
+                    onClick={() => setActivePage('services')}
+                    className={`text-xs font-bold uppercase tracking-wider flex items-center gap-1 ${accentText}`}
+                  >
+                    Explore <ChevronRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -252,8 +263,8 @@ export default function Home({ setActivePage, themeMode, openQuoteModal }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="relative rounded-2xl overflow-hidden border border-white/10">
             <img
-              src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=900"
-              alt="Absolute Solution Engineer"
+              src="/images/services/WhatsApp Image 2026-12-29 at 5.32.52 PM.jpeg"
+              alt="Absolute Solution Engineer Testing Panel"
               className="w-full h-[380px] object-cover"
             />
           </div>
@@ -263,7 +274,7 @@ export default function Home({ setActivePage, themeMode, openQuoteModal }) {
               Plumbing &amp; Electrical Precision Across Singapore
             </h3>
             <p className="text-gray-400 leading-relaxed mb-6">
-              Absolute Solution Engineering Pte. Ltd. (Reg. No: 202349696G), led by Operation Manager Venkat, delivers reliable commercial, industrial, and residential plumbing and electrical solutions from our Circular Road headquarters.
+              Absolute Solution Engineering Pte. Ltd. (Reg. No: 202349696G), led by Operation Manager Venkat, delivers reliable commercial, industrial, and residential plumbing and electrical solutions from our Kallang Ave headquarters.
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
               <div className="p-4 rounded-xl bg-white/5 border border-white/10">
@@ -340,7 +351,7 @@ export default function Home({ setActivePage, themeMode, openQuoteModal }) {
             </div>
             <div className="relative h-64 sm:h-80 rounded-xl overflow-hidden select-none">
               <img
-                src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=1200"
+                src="/images/services/WhatsApp Image 2026-12-29 at 5.32.56 PM.jpeg"
                 alt="After upgrade"
                 className="absolute inset-0 w-full h-full object-cover"
               />
@@ -349,7 +360,7 @@ export default function Home({ setActivePage, themeMode, openQuoteModal }) {
                 style={{ width: `${beforeAfterVal}%` }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?q=80&w=1200"
+                  src="/images/services/WhatsApp Image 2026-12-29 at 5.32.53 PM (1).jpeg"
                   alt="Before upgrade"
                   className="w-full h-full object-cover grayscale contrast-125"
                 />
@@ -487,14 +498,9 @@ export default function Home({ setActivePage, themeMode, openQuoteModal }) {
             <div>
               <h3 className="text-2xl font-black uppercase text-white mb-2">Direct Singapore Dispatch</h3>
               <p className="text-sm text-gray-400 mb-6">
-                Visit our Circular Road office or contact Venkat (Operation Manager) directly via phone, WhatsApp, or email.
+                Visit our Kallang Ave office or contact Venkat (Operation Manager) directly via phone, WhatsApp, or email.
               </p>
-              <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex items-center gap-4">
-                <img
-                  src={MANAGER_PHOTO}
-                  alt="Venkat - Operation Manager"
-                  className="w-16 h-16 rounded-xl object-cover border border-white/15 shrink-0"
-                />
+              <div className="p-5 rounded-2xl bg-white/5 border border-white/15">
                 <div>
                   <span className={`text-[10px] font-extrabold uppercase tracking-widest ${accentText}`}>Operation Manager</span>
                   <h4 className="text-white font-black uppercase text-base">Venkat</h4>
@@ -518,13 +524,13 @@ export default function Home({ setActivePage, themeMode, openQuoteModal }) {
             <div className="relative h-52 rounded-xl overflow-hidden border border-white/10 bg-electric-grey">
               <iframe
                 title="Absolute Solution Engineering Location"
-                src="https://www.google.com/maps?q=68+Circular+Road,+Singapore+049422&output=embed"
+                src="https://www.google.com/maps?q=2+Kallang+Ave,+Singapore+339407&output=embed"
                 className="w-full h-full border-0 grayscale contrast-125 opacity-90"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
               <a
-                href="https://www.google.com/maps/search/?api=1&query=68+Circular+Road+Singapore+049422"
+                href="https://www.google.com/maps/search/?api=1&query=2+Kallang+Ave+Singapore+339407"
                 target="_blank"
                 rel="noreferrer"
                 className="absolute bottom-2.5 right-2.5 px-3 py-1.5 rounded-md bg-black/80 backdrop-blur-md border border-white/15 text-[11px] font-bold uppercase text-white hover:bg-black transition flex items-center gap-1"
@@ -538,18 +544,24 @@ export default function Home({ setActivePage, themeMode, openQuoteModal }) {
             {contactSent ? (
               <div className="text-center py-12 space-y-3">
                 <CheckCircle2 className={`w-12 h-12 mx-auto ${accentText}`} />
-                <h4 className="text-xl font-bold uppercase text-white">Inquiry Ready</h4>
-                <p className="text-sm text-gray-400">Your inquiry has been prepared for abssolution.vsj@gmail.com.</p>
+                <h4 className="text-xl font-bold uppercase text-white">WhatsApp Ready</h4>
+                <p className="text-sm text-gray-400">Your inquiry has been opened in WhatsApp (+65 8120 2153).</p>
               </div>
             ) : (
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  const subject = encodeURIComponent(`Service Inquiry from ${contactForm.name}`);
-                  const body = encodeURIComponent(
-                    `Name: ${contactForm.name}\nEmail: ${contactForm.email}\nPreferred Date: ${contactForm.visitDate || 'Flexible'}\nTime Slot: ${contactForm.timeSlot}\n\nDetails:\n${contactForm.message}`
-                  );
-                  window.location.href = `mailto:abssolution.vsj@gmail.com?subject=${subject}&body=${body}`;
+                  const message = [
+                    '*NEW SERVICE INQUIRY*',
+                    '*Absolute Solution Engineering Pte. Ltd.*',
+                    '--------------------------------',
+                    `*Name:* ${contactForm.name}`,
+                    `*Email:* ${contactForm.email}`,
+                    `*Preferred Date:* ${contactForm.visitDate || 'Flexible'}`,
+                    `*Time Slot:* ${contactForm.timeSlot}`,
+                    `*Details:* ${contactForm.message}`,
+                  ].join('\n');
+                  window.open(`https://wa.me/6581202153?text=${encodeURIComponent(message)}`, '_blank', 'noreferrer');
                   setContactSent(true);
                 }}
                 className="space-y-4"
@@ -608,26 +620,12 @@ export default function Home({ setActivePage, themeMode, openQuoteModal }) {
                   placeholder="Provide details about your plumbing or electrical requirements..."
                   className="w-full bg-electric-grey border border-white/10 rounded-md py-2.5 px-4 text-sm text-white outline-none resize-none"
                 />
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <button
-                    type="submit"
-                    className={`w-full py-3.5 rounded-md font-extrabold uppercase text-xs tracking-wider text-black flex items-center justify-center gap-2 ${accentBg} ${accentGlow}`}
-                  >
-                    <Mail className="w-4 h-4" /> Send via Email
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const text = encodeURIComponent(
-                        `Hello Venkat,\nName: ${contactForm.name || 'Customer'}\nEmail: ${contactForm.email || 'N/A'}\nPreferred Date: ${contactForm.visitDate || 'Flexible'}\nTime Slot: ${contactForm.timeSlot}\nInquiry: ${contactForm.message || 'Plumbing & Electrical Services'}`
-                      );
-                      window.open(`https://wa.me/6581202153?text=${text}`, '_blank', 'noreferrer');
-                    }}
-                    className="w-full py-3.5 rounded-md font-extrabold uppercase text-xs tracking-wider text-black bg-emerald-500 hover:bg-emerald-400 flex items-center justify-center gap-2 transition"
-                  >
-                    <MessageSquare className="w-4 h-4" /> WhatsApp Venkat
-                  </button>
-                </div>
+                <button
+                  type="submit"
+                  className="w-full py-3.5 rounded-md font-extrabold uppercase text-xs tracking-wider text-black bg-emerald-500 hover:bg-emerald-400 flex items-center justify-center gap-2 transition"
+                >
+                  <MessageSquare className="w-4 h-4" /> Send Inquiry via WhatsApp
+                </button>
               </form>
             )}
           </div>

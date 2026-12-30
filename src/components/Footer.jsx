@@ -39,6 +39,13 @@ export default function Footer({ setActivePage, themeMode }) {
   const handleSubscribe = (e) => {
     e.preventDefault();
     if (!email) return;
+    const text = [
+      '*SERVICE UPDATES SUBSCRIPTION*',
+      '*Absolute Solution Engineering Pte. Ltd.*',
+      '--------------------------------',
+      `*Email:* ${email}`,
+    ].join('\n');
+    window.open(`https://wa.me/6581202153?text=${encodeURIComponent(text)}`, '_blank', 'noreferrer');
     setSubscribed(true);
     setEmail('');
   };
@@ -100,7 +107,7 @@ export default function Footer({ setActivePage, themeMode }) {
             <ul className="space-y-3 text-sm text-gray-400">
               <li className="flex items-start gap-2.5">
                 <MapPin className={`w-4 h-4 mt-0.5 shrink-0 ${accentText}`} />
-                <span>68 Circular Road #02-01, Singapore 049422</span>
+                <span>2 Kallang Ave #08-16, Singapore 339407</span>
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className={`w-4 h-4 shrink-0 ${accentText}`} />

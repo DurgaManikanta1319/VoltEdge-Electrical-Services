@@ -6,12 +6,18 @@ export default function Gallery({ themeMode }) {
   const accentText = themeMode === 'blue' ? 'text-electric-blue' : 'text-electric-orange';
 
   const photos = [
-    { src: 'https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=900', title: 'Three-Phase Switchgear & DB Box' },
-    { src: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?q=80&w=900', title: 'Precision Electrical Panel Assembly' },
-    { src: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?q=80&w=900', title: 'Commercial M&E Infrastructure' },
-    { src: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=900', title: 'Industrial Pump & Power Room' },
-    { src: 'https://images.unsplash.com/photo-1558002038-1055907df827?q=80&w=900', title: 'Smart Lighting & Sanitary Fit-Out' },
-    { src: 'https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=900', title: 'Rapid Dispatch Service Fleet' },
+    { src: '/images/services/WhatsApp Image 2026-12-29 at 5.32.56 PM.jpeg', title: '3-Phase DB Box & RCCB Upgrade' },
+    { src: '/images/services/WhatsApp Image 2026-12-29 at 5.32.52 PM.jpeg', title: 'Control Panel Insulation Testing' },
+    { src: '/images/services/WhatsApp Image 2026-12-29 at 5.31.52 PM (1).jpeg', title: 'Stainless Pipe & Basin Fit-Out' },
+    { src: '/images/services/WhatsApp Image 2026-12-29 at 5.30.51 PM.jpeg', title: 'Copper & Stainless Press-Fit Valves' },
+    { src: '/images/services/WhatsApp Image 2026-12-29 at 5.31.45 PM.jpeg', title: 'Rheem 40L Water Heater Installation' },
+    { src: '/images/services/WhatsApp Image 2026-12-29 at 5.31.53 PM (1).jpeg', title: 'Roof Deck Waterproofing Finish' },
+    { src: '/images/services/WhatsApp Image 2026-12-29 at 5.32.55 PM (1).jpeg', title: 'Earth Leakage Relay & 300A MCCB' },
+    { src: '/images/services/WhatsApp Image 2026-12-29 at 5.31.05 PM.jpeg', title: 'Shower Mixer & Stainless Piping' },
+    { src: '/images/services/WhatsApp Image 2026-12-29 at 5.31.47 PM (1).jpeg', title: 'Drainage & Driveway Restoration' },
+    { src: '/images/services/WhatsApp Image 2026-12-29 at 5.31.40 PM.jpeg', title: 'Concealed Pipe Press-Fit Repair' },
+    { src: '/images/services/WhatsApp Image 2026-12-29 at 5.31.49 PM (1).jpeg', title: 'Trench & Floor Waterproofing' },
+    { src: '/images/services/WhatsApp Image 2026-12-29 at 5.32.54 PM.jpeg', title: 'Electrical Short-Circuit Diagnostics' },
   ];
 
   return (

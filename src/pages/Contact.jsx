@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { Phone, Mail, MapPin, Clock, CheckCircle2, MessageSquare } from 'lucide-react';
 
-const MANAGER_PHOTO = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=600';
-
 export default function Contact({ themeMode }) {
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
@@ -15,21 +13,20 @@ export default function Contact({ themeMode }) {
   const accentText = themeMode === 'blue' ? 'text-electric-blue' : 'text-electric-orange';
   const accentBg = themeMode === 'blue' ? 'bg-electric-blue' : 'bg-electric-orange';
 
-  const handleEmailSubmit = (e) => {
+  const handleWhatsAppSubmit = (e) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Service Inquiry from ${form.name}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nPreferred Date: ${form.visitDate || 'Flexible'}\nTime Slot: ${form.timeSlot}\n\nMessage:\n${form.message}`
-    );
-    window.location.href = `mailto:abssolution.vsj@gmail.com?subject=${subject}&body=${body}`;
+    const message = [
+      '*NEW CONTACT INQUIRY*',
+      '*Absolute Solution Engineering Pte. Ltd.*',
+      '--------------------------------',
+      `*Name:* ${form.name}`,
+      `*Email:* ${form.email}`,
+      `*Preferred Date:* ${form.visitDate || 'Flexible'}`,
+      `*Time Slot:* ${form.timeSlot}`,
+      `*Message:* ${form.message}`,
+    ].join('\n');
+    window.open(`https://wa.me/6581202153?text=${encodeURIComponent(message)}`, '_blank', 'noreferrer');
     setSubmitted(true);
-  };
-
-  const handleWhatsAppSend = () => {
-    const text = encodeURIComponent(
-      `Hello Venkat,\nName: ${form.name || 'Customer'}\nEmail: ${form.email || 'N/A'}\nPreferred Date: ${form.visitDate || 'Flexible'}\nTime Slot: ${form.timeSlot}\nInquiry: ${form.message || 'Plumbing & Electrical Services'}`
-    );
-    window.open(`https://wa.me/6581202153?text=${text}`, '_blank', 'noreferrer');
   };
 
   return (
@@ -39,20 +36,15 @@ export default function Contact({ themeMode }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
         <div className="space-y-4">
-          {/* Operation Manager Card with Photo */}
-          <div className="p-5 rounded-2xl glass-panel border border-white/10 flex flex-col sm:flex-row items-center gap-5">
-            <img
-              src={MANAGER_PHOTO}
-              alt="Venkat - Operation Manager"
-              className="w-24 h-24 rounded-xl object-cover border border-white/15 shrink-0"
-            />
-            <div className="text-center sm:text-left flex-1">
+          {/* Operation Manager Card */}
+          <div className="p-6 rounded-2xl glass-panel border border-white/15">
+            <div>
               <span className={`text-[11px] font-extrabold uppercase tracking-widest ${accentText}`}>
                 Operation Manager
               </span>
               <h3 className="text-xl font-black uppercase text-white mt-0.5">Venkat</h3>
               <p className="text-xs text-gray-400 mt-1">Absolute Solution Engineering Pte. Ltd.</p>
-              <div className="flex flex-wrap justify-center sm:justify-start gap-2 mt-3">
+              <div className="flex flex-wrap gap-2 mt-3">
                 <a
                   href="https://wa.me/6581202153?text=Hello%20Venkat%2C%20I%20would%20like%20to%20inquire%20about%20Plumbing%20%26%20Electrical%20services."
                   target="_blank"
@@ -74,7 +66,7 @@ export default function Contact({ themeMode }) {
           {[
             { icon: <Phone className="w-5 h-5" />, title: '24/7 Hotline & WhatsApp', val: '+65 8120 2153', href: 'tel:+6581202153' },
             { icon: <Mail className="w-5 h-5" />, title: 'Email Desk', val: 'abssolution.vsj@gmail.com', href: 'mailto:abssolution.vsj@gmail.com' },
-            { icon: <MapPin className="w-5 h-5" />, title: 'Office Address', val: '68 Circular Road #02-01, Singapore 049422' },
+            { icon: <MapPin className="w-5 h-5" />, title: 'Office Address', val: '2 Kallang Ave #08-16, Singapore 339407' },
             { icon: <Clock className="w-5 h-5" />, title: 'Reg. No: 202349696G', val: 'Mon–Sat 8:00 AM – 8:00 PM (24/7 Emergency)' },
           ].map((c, idx) => (
             <div key={idx} className="p-5 rounded-xl glass-panel border border-white/10 flex items-center gap-4">
@@ -97,8 +89,8 @@ export default function Contact({ themeMode }) {
           {submitted ? (
             <div className="text-center py-12 space-y-3">
               <CheckCircle2 className={`w-12 h-12 mx-auto ${accentText}`} />
-              <h3 className="text-xl font-bold uppercase text-white">Message Ready</h3>
-              <p className="text-sm text-gray-400">Your inquiry has been prepared for abssolution.vsj@gmail.com.</p>
+              <h4 className="text-xl font-bold uppercase text-white">WhatsApp Ready</h4>
+              <p className="text-sm text-gray-400">Your inquiry has been opened in WhatsApp (+65 8120 2153).</p>
               <button
                 onClick={() => setSubmitted(false)}
                 className="text-xs font-bold uppercase underline text-gray-300 hover:text-white"
@@ -107,7 +99,7 @@ export default function Contact({ themeMode }) {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleEmailSubmit} className="space-y-4">
+            <form onSubmit={handleWhatsAppSubmit} className="space-y-4">
               <input
                 type="text"
                 required
@@ -160,21 +152,12 @@ export default function Contact({ themeMode }) {
                 placeholder="How can our plumbing & electrical team assist you?"
                 className="w-full bg-electric-grey border border-white/10 rounded-md px-4 py-2.5 text-sm text-white outline-none resize-none"
               />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <button
-                  type="submit"
-                  className={`w-full py-3.5 rounded-md text-xs font-extrabold uppercase text-black flex items-center justify-center gap-2 ${accentBg}`}
-                >
-                  <Mail className="w-4 h-4" /> Send via Email
-                </button>
-                <button
-                  type="button"
-                  onClick={handleWhatsAppSend}
-                  className="w-full py-3.5 rounded-md text-xs font-extrabold uppercase text-black bg-emerald-500 hover:bg-emerald-400 flex items-center justify-center gap-2 transition"
-                >
-                  <MessageSquare className="w-4 h-4" /> Send via WhatsApp
-                </button>
-              </div>
+              <button
+                type="submit"
+                className="w-full py-3.5 rounded-md text-xs font-extrabold uppercase text-black bg-emerald-500 hover:bg-emerald-400 flex items-center justify-center gap-2 transition"
+              >
+                <MessageSquare className="w-4 h-4" /> Send Inquiry via WhatsApp
+              </button>
             </form>
           )}
         </div>
@@ -185,10 +168,10 @@ export default function Contact({ themeMode }) {
         <div className="px-6 py-4 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <span className={`text-[10px] font-extrabold uppercase tracking-widest ${accentText}`}>Office Location</span>
-            <h3 className="text-white font-bold text-sm">68 Circular Road #02-01, Singapore 049422</h3>
+            <h3 className="text-white font-bold text-sm">2 Kallang Ave #08-16, Singapore 339407</h3>
           </div>
           <a
-            href="https://www.google.com/maps/search/?api=1&query=68+Circular+Road+Singapore+049422"
+            href="https://www.google.com/maps/search/?api=1&query=2+Kallang+Ave+Singapore+339407"
             target="_blank"
             rel="noreferrer"
             className={`text-xs font-extrabold uppercase hover:underline ${accentText}`}
@@ -198,7 +181,7 @@ export default function Contact({ themeMode }) {
         </div>
         <iframe
           title="Absolute Solution Engineering Pte. Ltd. Map"
-          src="https://www.google.com/maps?q=68+Circular+Road,+Singapore+049422&output=embed"
+          src="https://www.google.com/maps?q=2+Kallang+Ave,+Singapore+339407&output=embed"
           className="w-full h-72 border-0 grayscale contrast-125 opacity-90"
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"

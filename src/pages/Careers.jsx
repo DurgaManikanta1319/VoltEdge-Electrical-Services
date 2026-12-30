@@ -1,15 +1,16 @@
 import React, { useState } from 'react';
-import { Briefcase, MapPin, CheckCircle2 } from 'lucide-react';
+import { Briefcase, MapPin, CheckCircle2, MessageSquare } from 'lucide-react';
 
 export default function Careers({ themeMode }) {
   const [applied, setApplied] = useState(false);
+  const [form, setForm] = useState({ name: '', email: '', license: '' });
   const accentText = themeMode === 'blue' ? 'text-electric-blue' : 'text-electric-orange';
   const accentBg = themeMode === 'blue' ? 'bg-electric-blue' : 'bg-electric-orange';
 
   const jobs = [
     { title: 'Licensed Electrician (EMA)', location: 'Singapore', type: 'Full-Time • Competitive SGD Package' },
     { title: 'Licensed Plumber & Pipefitter (PUB)', location: 'Singapore', type: 'Full-Time • Competitive SGD Package' },
-    { title: 'M&E Maintenance Technician', location: '68 Circular Road / Islandwide', type: 'Full-Time • Competitive SGD Package' },
+    { title: 'M&E Maintenance Technician', location: '2 Kallang Ave / Islandwide', type: 'Full-Time • Competitive SGD Package' },
   ];
 
   return (
@@ -43,16 +44,49 @@ export default function Careers({ themeMode }) {
             <form
               onSubmit={(e) => {
                 e.preventDefault();
+                const text = [
+                  '*NEW JOB APPLICATION*',
+                  '*Absolute Solution Engineering Pte. Ltd.*',
+                  '--------------------------------',
+                  `*Applicant Name:* ${form.name}`,
+                  `*Email:* ${form.email}`,
+                  `*License / Certification:* ${form.license}`,
+                ].join('\n');
+                window.open(`https://wa.me/6581202153?text=${encodeURIComponent(text)}`, '_blank', 'noreferrer');
                 setApplied(true);
               }}
               className="space-y-4"
             >
-              <h3 className="text-xl font-black uppercase text-white mb-2">Apply Directly</h3>
-              <input type="text" required placeholder="Full Name" className="w-full bg-electric-grey border border-white/10 rounded-md px-4 py-2.5 text-sm text-white outline-none" />
-              <input type="email" required placeholder="Email Address" className="w-full bg-electric-grey border border-white/10 rounded-md px-4 py-2.5 text-sm text-white outline-none" />
-              <input type="text" required placeholder="License / Certification (e.g., EMA LEW, PUB Plumber)" className="w-full bg-electric-grey border border-white/10 rounded-md px-4 py-2.5 text-sm text-white outline-none" />
-              <button type="submit" className={`w-full py-3 rounded-md text-xs font-extrabold uppercase text-black ${accentBg}`}>
-                Submit Application
+              <h3 className="text-xl font-black uppercase text-white mb-2">Apply via WhatsApp</h3>
+              <input
+                type="text"
+                required
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                placeholder="Full Name"
+                className="w-full bg-electric-grey border border-white/10 rounded-md px-4 py-2.5 text-sm text-white outline-none"
+              />
+              <input
+                type="email"
+                required
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                placeholder="Email Address"
+                className="w-full bg-electric-grey border border-white/10 rounded-md px-4 py-2.5 text-sm text-white outline-none"
+              />
+              <input
+                type="text"
+                required
+                value={form.license}
+                onChange={(e) => setForm({ ...form, license: e.target.value })}
+                placeholder="License / Certification (e.g., EMA LEW, PUB Plumber)"
+                className="w-full bg-electric-grey border border-white/10 rounded-md px-4 py-2.5 text-sm text-white outline-none"
+              />
+              <button
+                type="submit"
+                className="w-full py-3 rounded-md text-xs font-extrabold uppercase text-black bg-emerald-500 hover:bg-emerald-400 flex items-center justify-center gap-2 transition"
+              >
+                <MessageSquare className="w-4 h-4" /> Send Application via WhatsApp
               </button>
             </form>
           )}

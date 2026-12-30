@@ -8,10 +8,14 @@ export default function Emergency() {
 
   const handleDispatch = (e) => {
     e.preventDefault();
-    const text = encodeURIComponent(
-      `URGENT 24/7 EMERGENCY DISPATCH\nSite Address: ${siteAddress}\nCallback Number: ${phone}`
-    );
-    window.open(`https://wa.me/6581202153?text=${text}`, '_blank', 'noreferrer');
+    const text = [
+      '*URGENT 24/7 EMERGENCY DISPATCH*',
+      '*Absolute Solution Engineering Pte. Ltd.*',
+      '--------------------------------',
+      `*Site Address:* ${siteAddress}`,
+      `*Callback Number:* ${phone}`,
+    ].join('\n');
+    window.open(`https://wa.me/6581202153?text=${encodeURIComponent(text)}`, '_blank', 'noreferrer');
     setDispatched(true);
   };
 

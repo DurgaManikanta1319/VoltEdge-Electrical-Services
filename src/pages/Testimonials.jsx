@@ -5,7 +5,7 @@ export default function Testimonials({ themeMode }) {
   const accentText = themeMode === 'blue' ? 'text-electric-blue' : 'text-electric-orange';
 
   const reviews = [
-    { name: 'Wei Ming Tan', role: 'Facility Manager, Circular Road Hub', text: 'Absolute Solution Engineering completed our commercial rewiring and main water riser replacement ahead of schedule with zero disruption.' },
+    { name: 'Wei Ming Tan', role: 'Facility Manager, Kallang Commercial Hub', text: 'Absolute Solution Engineering completed our commercial rewiring and main water riser replacement ahead of schedule with zero disruption.' },
     { name: 'Priya Nair', role: 'Homeowner, Bukit Timah', text: 'Venkat and his team resolved our DB box tripping and concealed bathroom pipe leak in a single visit. Clean workmanship and clear pricing.' },
     { name: 'Jason Lim', role: 'Operations Director, Jurong Logistics', text: 'Their 24/7 rapid-response crew handled both our three-phase power fault and booster pump overhaul seamlessly.' },
   ];

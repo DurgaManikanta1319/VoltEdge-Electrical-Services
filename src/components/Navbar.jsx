@@ -53,7 +53,7 @@ export default function Navbar({ activePage, setActivePage, themeMode, toggleThe
             <span className={`font-bold ${accentText}`}>Plumbing &amp; Electrical Engineering</span>
             <span className="hidden md:inline text-gray-500">•</span>
             <span className="hidden md:inline-flex items-center gap-1 text-gray-400">
-              <MapPin className="w-3 h-3" /> 68 Circular Road #02-01, Singapore 049422
+              <MapPin className="w-3 h-3" /> 2 Kallang Ave #08-16, Singapore 339407
             </span>
           </div>
 
