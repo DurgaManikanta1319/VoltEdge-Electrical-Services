@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://absolute-solution-engineering.vercel.app/sitemap.xml
+Sitemap: https://absolutesolutioneng.online/sitemap.xml
