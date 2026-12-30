@@ -15,7 +15,7 @@ export default function PageLoader({ themeMode = 'blue', onComplete }) {
 
   useEffect(() => {
     const start = performance.now();
-    const duration = 1450;
+    const duration = 650;
     let frameId;
 
     const tick = (now) => {
